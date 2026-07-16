@@ -1,0 +1,180 @@
+/* ============================================================================
+   Design system — Calendrier des séjours FGSES
+   Thème clair par défaut, thème sombre via [data-theme="dark"] sur <html>.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #f4f1ea;
+  --panel: #ffffff;
+  --panel-2: #faf8f3;
+  --line: #e7e2d7;
+  --line-2: #d9d3c5;
+  --ink: #1c2a3a;
+  --ink-soft: #5a6b7e;
+  --ink-mute: #94a0af;
+  --navy: #16304f;
+  --gold: #b8862f;
+  --gold-deep: #9a6f22;
+  --blue: #2f6bb0;
+
+  --glow-a: rgba(47, 107, 176, 0.08);
+  --glow-b: rgba(184, 134, 47, 0.07);
+  --app-shadow: 0 30px 80px rgba(28, 42, 58, 0.1);
+  --hover-tint: rgba(28, 42, 58, 0.035);
+  --chip-bg: rgba(28, 42, 58, 0.05);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1626;
+  --panel: #152741;
+  --panel-2: #1b3050;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --ink: #eaf1fb;
+  --ink-soft: #9db0ca;
+  --ink-mute: #6b7f9c;
+  --navy: #eaf1fb;
+  --gold: #e8c26a;
+  --gold-deep: #f0d288;
+  --blue: #5a9bd8;
+
+  --glow-a: rgba(74, 127, 181, 0.18);
+  --glow-b: rgba(232, 194, 106, 0.06);
+  --app-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+  --hover-tint: rgba(255, 255, 255, 0.03);
+  --chip-bg: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: 60px;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 560px at 50% -12%, var(--glow-a), transparent 60%),
+    radial-gradient(820px 460px at 84% 16%, var(--glow-b), transparent 55%),
+    var(--bg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+.serif {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* scrollbars discrètes */
+.scroll-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 5px;
+}
+
+/* accessibilité : focus visible cohérent */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- états d'interaction ---------- */
+
+.inp::placeholder {
+  color: var(--ink-mute);
+}
+.inp:focus {
+  border-color: var(--blue) !important;
+}
+
+.qbtn:hover,
+.arrow:hover {
+  background: rgba(47, 107, 176, 0.08) !important;
+  color: var(--navy) !important;
+}
+
+.today:hover {
+  background: rgba(184, 134, 47, 0.1) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-deep) !important;
+}
+
+.pitem:hover {
+  background: var(--hover-tint) !important;
+}
+
+.bar:hover {
+  transform: translateY(-1px);
+}
+[data-theme="light"] .bar:hover {
+  filter: brightness(0.96);
+}
+[data-theme="dark"] .bar:hover {
+  filter: brightness(1.15);
+}
+
+[data-theme="light"] .tl-bar:hover {
+  filter: brightness(0.94);
+}
+[data-theme="dark"] .tl-bar:hover {
+  filter: brightness(1.2);
+}
+
+.m-close:hover {
+  filter: brightness(0.94);
+}
+
+/* quadrillage discret des pistes de la frise */
+.tl-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(100% / 31 - 0.5px),
+    var(--line) calc(100% / 31 - 0.5px),
+    var(--line) calc(100% / 31)
+  );
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr !important;
+  }
+  .side {
+    border-right: none !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  .day {
+    min-height: 64px !important;
+  }
+}
