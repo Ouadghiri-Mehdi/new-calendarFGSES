@@ -71,6 +71,8 @@ export function weeksOf(year: number, month: number): Date[][] {
  * L'algo de pistes est un interval-partitioning classique : on trie par date de
  * début, puis on pose chaque segment sur la première piste où il ne chevauche
  * rien. Les barres restent fines et s'empilent — la case s'agrandit d'autant.
+ * Choix assumé : tous les chevauchements sont affichés, sans "+N autres" —
+ * tout le monde reste visible d'un coup d'œil.
  */
 export function layoutWeek(
   week: Date[],

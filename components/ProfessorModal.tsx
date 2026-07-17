@@ -65,23 +65,6 @@ export default function ProfessorModal({
 
           {stays.length === 0 && <p style={S.empty}>Aucun séjour enregistré.</p>}
         </div>
-
-        {professor.courses.length > 0 && (
-          <div style={{ ...S.section, paddingTop: 0 }}>
-            <div style={S.label}>Cours ({professor.courses.length})</div>
-            <div style={S.courses}>
-              {professor.courses.map((c, i) => (
-                <div key={i} style={S.course}>
-                  <span style={S.courseCode}>{c.code}</span>
-                  <span style={S.courseTitle}>{c.title}</span>
-                  <span style={S.courseMeta}>
-                    {c.date} · {c.time}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
@@ -162,30 +145,4 @@ const S: Record<string, React.CSSProperties> = {
     flex: "none",
   },
   empty: { fontSize: 12.5, color: "var(--ink-mute)" },
-  courses: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 1,
-    background: "var(--line)",
-    border: "1px solid var(--line)",
-    borderRadius: 10,
-    overflow: "hidden",
-  },
-  course: {
-    display: "grid",
-    gridTemplateColumns: "74px 1fr auto",
-    gap: 10,
-    padding: "10px 13px",
-    background: "var(--panel)",
-    fontSize: 12.5,
-    alignItems: "center",
-  },
-  courseCode: { fontWeight: 700, fontSize: 11.5, color: "var(--ink)" },
-  courseTitle: {
-    color: "var(--ink-soft)",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-  },
-  courseMeta: { color: "var(--ink-mute)", fontSize: 11.5, whiteSpace: "nowrap" },
 };

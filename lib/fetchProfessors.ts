@@ -1,6 +1,9 @@
 import Papa from "papaparse";
 import type { Course, Professor, Stay } from "./types";
 
+/** Plage Unicode des diacritiques combinants (accents), une fois le texte décomposé via NFD. */
+const DIACRITICS = new RegExp("[\\u0300-\\u036f]", "g");
+
 const STAY_DATA_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRt_E5CMLuTjayFcmYZlU9ndKGI57j81C8oSgcvP-rrYCt5EwJmhOhG7h2QsYmzEA/pub?gid=491827363&single=true&output=csv";
 const COURSE_DATA_URL =
@@ -36,12 +39,18 @@ async function fetchCsv(url: string): Promise<Record<string, string>[]> {
 }
 
 /**
- * Clé de rapprochement insensible à la casse : les deux Sheets n'utilisent
- * pas la même convention pour les noms de famille ("Andy McKay" côté séjours,
- * "Andy MCKAY" côté cours), il faut donc merger sur une forme normalisée.
+ * Clé de rapprochement insensible à la casse et aux accents : les deux Sheets
+ * n'utilisent pas la même convention ("Andy McKay" côté séjours vs "Andy MCKAY"
+ * côté cours, "Stéphane" vs "Stephane" selon qui a saisi la ligne) — il faut
+ * donc merger sur une forme normalisée.
  */
 function nameKey(name: string): string {
-  return name.trim().replace(/\s+/g, " ").toLowerCase();
+  return name
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(DIACRITICS, "");
 }
 
 /** Un mot "ANDY MCKAY" tout en capitales est moins lisible que "Andy McKay". */
