@@ -17,7 +17,12 @@ interface CalendarAppProps {
 export default function CalendarApp({ professors }: CalendarAppProps) {
   const { theme, toggle: toggleTheme } = useTheme();
 
-  const [view, setView] = useState<ViewState>({ year: 2025, month: 10 });
+  const getTodayView = () => {
+    const now = new Date();
+    return { year: now.getFullYear(), month: now.getMonth() };
+  };
+
+  const [view, setView] = useState<ViewState>(() => getTodayView());
   const [active, setActive] = useState<Set<string>>(
     () => new Set(professors.map((p) => p.name)),
   );
